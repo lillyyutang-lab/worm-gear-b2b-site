@@ -368,6 +368,14 @@ function addLatestKnowledgeCards(){
     boreCard.innerHTML='<div class="news-thumb" aria-hidden="true">&#9881;</div><div><small>December 1, 2026</small><h3>NMRV Gearbox Output Bore: 25 mm vs 25.4 mm (1 Inch)</h3><p>Check why a 25 mm bore and a 25.4 mm bore require separate confirmation before replacing an NMRV063 gearbox.</p><a class="btn small" href="blog-nmrv063-output-bore-25mm-vs-25-4mm.html">READ GUIDE &rarr;</a></div>';
     grid.prepend(boreCard);
   }
+
+  if(!document.querySelector('[data-website-guide-news]')){
+    const websiteGuideCard=document.createElement('article');
+    websiteGuideCard.className='news-card';
+    websiteGuideCard.dataset.websiteGuideNews='true';
+    websiteGuideCard.innerHTML='<div class="news-thumb" aria-hidden="true">&#9881;</div><div><small>December 1, 2026</small><h3>How to Find the Right Gearbox or Motor on the SMK Website</h3><p>Find the right product family from a model number or machine requirement, then prepare the details needed for a quotation.</p><a class="btn small" href="blog-find-right-gearbox-or-motor.html">READ GUIDE &rarr;</a></div>';
+    grid.prepend(websiteGuideCard);
+  }
 }
 
 // Match the established blog conversion entry on the RV25 dimensional guide.
