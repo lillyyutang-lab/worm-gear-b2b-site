@@ -360,6 +360,14 @@ function addLatestKnowledgeCards(){
     modelCard.innerHTML='<div class="news-thumb" aria-hidden="true">&#9881;</div><div><small>November 25, 2026</small><h3>How to Read a GH/GV Geared Motor Model Number</h3><p>Understand GH/GV model fields, estimate output speed and prepare the details needed for a replacement quote.</p><a class="btn small" href="blog-gh-gv-geared-motor-model-number.html">READ GUIDE &rarr;</a></div>';
     grid.prepend(modelCard);
   }
+
+  if(!document.querySelector('[data-nmrv063-bore-news]')){
+    const boreCard=document.createElement('article');
+    boreCard.className='news-card';
+    boreCard.dataset.nmrv063BoreNews='true';
+    boreCard.innerHTML='<div class="news-thumb" aria-hidden="true">&#9881;</div><div><small>December 1, 2026</small><h3>NMRV Gearbox Output Bore: 25 mm vs 25.4 mm (1 Inch)</h3><p>Check why a 25 mm bore and a 25.4 mm bore require separate confirmation before replacing an NMRV063 gearbox.</p><a class="btn small" href="blog-nmrv063-output-bore-25mm-vs-25-4mm.html">READ GUIDE &rarr;</a></div>';
+    grid.prepend(boreCard);
+  }
 }
 
 // Match the established blog conversion entry on the RV25 dimensional guide.
