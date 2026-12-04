@@ -382,7 +382,7 @@ function addLatestKnowledgeCards(){
 // legacy cards have been added so it remains the first item in the grid.
 function keepVfSizeGuideFirst(){
   const grid=document.querySelector('.news-grid');
-  const vfCard=grid?.querySelector('img[src*="vf30-vf44-vf49-worm-gearbox-selection.png"]')?.closest('.news-card');
+  const vfCard=grid?.querySelector('a[href="blog-vf30-vf44-vf49-worm-gearbox-size-guide.html"]')?.closest('.news-card');
   if(grid&&vfCard) grid.prepend(vfCard);
 }
 
