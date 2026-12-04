@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/news.html",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
       "source": "/products.html",
       "destination": "/products",
       "permanent": true
@@ -23,6 +28,10 @@
   ],
   "rewrites": [
     {
+      "source": "/news",
+      "destination": "/news.html"
+    },
+    {
       "source": "/products",
       "destination": "/products.html"
     }
@@ -38,7 +47,7 @@
       ]
     },
     {
-      "source": "/news.html",
+      "source": "/news",
       "headers": [
         {
           "key": "Cache-Control",
