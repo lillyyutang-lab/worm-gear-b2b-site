@@ -378,6 +378,14 @@ function addLatestKnowledgeCards(){
   }
 }
 
+// The VF size guide is the newest standard card. Move the existing card after
+// legacy cards have been added so it remains the first item in the grid.
+function keepVfSizeGuideFirst(){
+  const grid=document.querySelector('.news-grid');
+  const vfCard=grid?.querySelector('img[src*="vf30-vf44-vf49-worm-gearbox-selection.png"]')?.closest('.news-card');
+  if(grid&&vfCard) grid.prepend(vfCard);
+}
+
 // Match the established blog conversion entry on the RV25 dimensional guide.
 function addRv25SelectionCta(){
   if(!location.pathname.endsWith('/news-rv25-worm-gearbox-dimensions.html')) return;
@@ -458,6 +466,7 @@ if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',addUdl010b5KnowledgeCard,{once:true});
   document.addEventListener('DOMContentLoaded',addDrvDoubleReductionKnowledgeCard,{once:true});
   document.addEventListener('DOMContentLoaded',addLatestKnowledgeCards,{once:true});
+  document.addEventListener('DOMContentLoaded',keepVfSizeGuideFirst,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25SelectionCta,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25TechnicalResources,{once:true});
   document.addEventListener('DOMContentLoaded',addHypoidSelectionFaq,{once:true});
@@ -473,6 +482,7 @@ if(document.readyState==='loading'){
   addUdl010b5KnowledgeCard();
   addDrvDoubleReductionKnowledgeCard();
   addLatestKnowledgeCards();
+  keepVfSizeGuideFirst();
   addRv25SelectionCta();
   addRv25TechnicalResources();
   addHypoidSelectionFaq();
