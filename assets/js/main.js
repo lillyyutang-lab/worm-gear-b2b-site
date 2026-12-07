@@ -392,6 +392,8 @@ function addMotorTopicClusterCards(){
   const grid=document.querySelector('.news-grid');
   if(!grid||document.querySelector('[data-motor-topic-cluster]')) return;
   const cards=[
+    ['blog-ac-gear-motor-selection-guide.html','AC Gear Motor: Types, Selection and Applications','Select an AC gearmotor by output speed, torque, motor supply, ratio, mounting and duty.'],
+    ['blog-small-worm-gearbox-selection-guide.html','Small Worm Gearbox: Selection, Ratio and Mounting Guide','Check speed, torque, ratio and output interfaces before choosing a compact worm gearbox.'],
     ['blog-2-pole-vs-4-pole-vs-6-pole-motors.html','2-Pole vs 4-Pole vs 6-Pole Motors: Speed & Gearbox Selection','Compare motor pole count, rated speed and gearbox ratio before selecting a geared drive.'],
     ['blog-nema-vs-iec-motor-frame-size-guide.html','NEMA vs IEC Motor Frame Sizes: What to Check Before Replacement','Check shaft, mounting, flange and nameplate details before replacing an industrial motor.'],
     ['blog-gearbox-output-shaft-types.html','Gearbox Output Shaft Types: Hollow Bore, Solid Shaft & Flange','Compare output interfaces and the dimensions that must be confirmed before replacement.']
