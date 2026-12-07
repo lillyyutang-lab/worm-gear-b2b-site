@@ -386,6 +386,25 @@ function keepVfSizeGuideFirst(){
   if(grid&&vfCard) grid.prepend(vfCard);
 }
 
+// Add the current technical-topic cluster as normal cards at the top of the
+// Knowledge Center after legacy cards have been inserted.
+function addMotorTopicClusterCards(){
+  const grid=document.querySelector('.news-grid');
+  if(!grid||document.querySelector('[data-motor-topic-cluster]')) return;
+  const cards=[
+    ['blog-2-pole-vs-4-pole-vs-6-pole-motors.html','2-Pole vs 4-Pole vs 6-Pole Motors: Speed & Gearbox Selection','Compare motor pole count, rated speed and gearbox ratio before selecting a geared drive.'],
+    ['blog-nema-vs-iec-motor-frame-size-guide.html','NEMA vs IEC Motor Frame Sizes: What to Check Before Replacement','Check shaft, mounting, flange and nameplate details before replacing an industrial motor.'],
+    ['blog-gearbox-output-shaft-types.html','Gearbox Output Shaft Types: Hollow Bore, Solid Shaft & Flange','Compare output interfaces and the dimensions that must be confirmed before replacement.']
+  ];
+  cards.reverse().forEach(function(item){
+    const card=document.createElement('article');
+    card.className='news-card';
+    card.dataset.motorTopicCluster='true';
+    card.innerHTML='<div class="news-thumb" aria-hidden="true">&#9881;</div><div><small>December 7, 2026</small><h3>'+item[1]+'</h3><p>'+item[2]+'</p><a class="btn small" href="'+item[0]+'">READ GUIDE &rarr;</a></div>';
+    grid.prepend(card);
+  });
+}
+
 // Match the established blog conversion entry on the RV25 dimensional guide.
 function addRv25SelectionCta(){
   if(!location.pathname.endsWith('/news-rv25-worm-gearbox-dimensions.html')) return;
@@ -467,6 +486,7 @@ if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',addDrvDoubleReductionKnowledgeCard,{once:true});
   document.addEventListener('DOMContentLoaded',addLatestKnowledgeCards,{once:true});
   document.addEventListener('DOMContentLoaded',keepVfSizeGuideFirst,{once:true});
+  document.addEventListener('DOMContentLoaded',addMotorTopicClusterCards,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25SelectionCta,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25TechnicalResources,{once:true});
   document.addEventListener('DOMContentLoaded',addHypoidSelectionFaq,{once:true});
@@ -483,6 +503,7 @@ if(document.readyState==='loading'){
   addDrvDoubleReductionKnowledgeCard();
   addLatestKnowledgeCards();
   keepVfSizeGuideFirst();
+  addMotorTopicClusterCards();
   addRv25SelectionCta();
   addRv25TechnicalResources();
   addHypoidSelectionFaq();
