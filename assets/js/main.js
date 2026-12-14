@@ -152,7 +152,7 @@ function ensureFloatingAction(className,ariaLabel,markup){
   return link;
 }
 
-ensureFloatingAction('quote-float','Get a free quote from SMK','<span>Get a Free Quote</span>'+quoteIcon);
+ensureFloatingAction('quote-float','Get Free Selection Support','<span>Get Free Selection Support</span>'+quoteIcon);
 
 document.querySelectorAll('a[href*="wa.me/"]').forEach((link)=>{
   const whatsappUrl=new URL(link.href);
