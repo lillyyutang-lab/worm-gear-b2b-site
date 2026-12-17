@@ -54,7 +54,7 @@ document.addEventListener('click',(event)=>{
   const label=(link.textContent||link.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,100);
   const pagePath=window.location.pathname;
 
-  const isQuoteLink=link.classList.contains('quote-float')||/get a (free )?quote|request a quote|request selection support|send (motor )?requirements/i.test(label);
+  const isQuoteLink=link.classList.contains('quote-float')||link.hasAttribute('data-selection-support-link')||/get a (free )?quote|get free selection support|request a quote|request selection support|send (motor )?requirements/i.test(label);
   const isWhatsAppLink=href.includes('wa.me/')||link.classList.contains('whatsapp-link')||link.classList.contains('whatsapp-float');
 
   if(isQuoteLink){
@@ -156,7 +156,7 @@ ensureFloatingAction('quote-float','Get Free Selection Support','<span>Get Free 
 
 document.querySelectorAll('a[href*="wa.me/"]').forEach((link)=>{
   const whatsappUrl=new URL(link.href);
-  whatsappUrl.searchParams.set('text',whatsappGreeting);
+  if(!whatsappUrl.searchParams.has('text')) whatsappUrl.searchParams.set('text',whatsappGreeting);
   link.href=whatsappUrl.toString();
 });
 

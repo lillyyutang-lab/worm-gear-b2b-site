@@ -44,35 +44,43 @@ module.exports = async function handler(req, res) {
   const motorPower = clean(payload.motorPower, 60);
   const quantity = clean(payload.quantity, 20);
   const message = clean(payload.message, 5000);
+  const selectionProducts = ['AC Gear Motor Selection', 'GH/GV Coaxial Geared Motor', 'GH Foot Mounted', 'GV Flange Mounted', 'Other', 'NMRV150 Worm Gearbox', 'RV75 / NMRV075 Worm Gearbox'];
+  const isSelectionSupport = payload.requestType === 'selection_support' && selectionProducts.includes(product);
+  const sourcePage = clean(payload.sourcePage, 200);
+  const validSourcePage = /^\/[a-zA-Z0-9/_\-.]*$/.test(sourcePage) ? sourcePage : 'Not provided';
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (!name || !emailPattern.test(email) || !product || !quantity || !/^\d+$/.test(quantity) || Number(quantity) < 1 || !message) {
+  const validQuantity = /^\d+$/.test(quantity) && Number.isSafeInteger(Number(quantity)) && Number(quantity) >= 1;
+  if (!emailPattern.test(email) || !product || !message ||
+      (!isSelectionSupport && (!name || !validQuantity)) ||
+      (isSelectionSupport && quantity && !validQuantity)) {
     return res.status(400).json({ error: 'Please complete all required fields with a valid email address.' });
   }
 
   const safe = {
-    name: escapeHtml(name),
+    name: escapeHtml(name || 'Not provided'),
     email: escapeHtml(email),
     whatsapp: escapeHtml(whatsapp || 'Not provided'),
     product: escapeHtml(product),
     model: escapeHtml(model || 'Not specified'),
     ratio: escapeHtml(ratio || 'Not specified'),
     motorPower: escapeHtml(motorPower || 'Not specified'),
-    quantity: escapeHtml(quantity),
+    quantity: escapeHtml(quantity || 'To be confirmed'),
     message: escapeHtml(message).replace(/\n/g, '<br>')
   };
-  const subject = 'SMK Product Inquiry - ' + product;
+  const subject = (isSelectionSupport ? 'SMK Selection Support - ' : 'SMK Product Inquiry - ') + product;
   const text = [
     'New inquiry from the SMK Transmission website',
     '',
-    'Name: ' + name,
+    'Name: ' + (name || 'Not provided'),
     'Email: ' + email,
     'WhatsApp: ' + (whatsapp || 'Not provided'),
     'Product: ' + product,
     'Product Model: ' + (model || 'Not specified'),
     'Ratio: ' + (ratio || 'Not specified'),
     'Motor Power: ' + (motorPower || 'Not specified'),
-    'Quantity: ' + quantity,
+    'Quantity: ' + (quantity || 'To be confirmed'),
+    'Source page: ' + validSourcePage,
     '',
     'Requirements:',
     message
@@ -100,6 +108,7 @@ module.exports = async function handler(req, res) {
           '<p><strong>Ratio:</strong> ' + safe.ratio + '</p>' +
           '<p><strong>Motor Power:</strong> ' + safe.motorPower + '</p>' +
           '<p><strong>Quantity:</strong> ' + safe.quantity + '</p>' +
+          '<p><strong>Source page:</strong> ' + escapeHtml(validSourcePage) + '</p>' +
           '<p><strong>Requirements:</strong><br>' + safe.message + '</p>'
       })
     });
