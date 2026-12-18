@@ -386,6 +386,13 @@ function keepVfSizeGuideFirst(){
   if(grid&&vfCard) grid.prepend(vfCard);
 }
 
+// Keep the newest RV30–RV150 selection guide first after all dynamic cards load.
+function keepRv30SelectionGuideFirst(){
+  const grid=document.querySelector('.news-grid');
+  const card=grid?.querySelector('a[href="/blog/rv30-rv150-worm-gearbox-selection-guide/"]')?.closest('.news-card');
+  if(grid&&card) grid.prepend(card);
+}
+
 // Add the current technical-topic cluster as normal cards at the top of the
 // Knowledge Center after legacy cards have been inserted.
 function addMotorTopicClusterCards(){
@@ -489,6 +496,7 @@ if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',addLatestKnowledgeCards,{once:true});
   document.addEventListener('DOMContentLoaded',keepVfSizeGuideFirst,{once:true});
   document.addEventListener('DOMContentLoaded',addMotorTopicClusterCards,{once:true});
+  document.addEventListener('DOMContentLoaded',keepRv30SelectionGuideFirst,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25SelectionCta,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25TechnicalResources,{once:true});
   document.addEventListener('DOMContentLoaded',addHypoidSelectionFaq,{once:true});
@@ -506,6 +514,7 @@ if(document.readyState==='loading'){
   addLatestKnowledgeCards();
   keepVfSizeGuideFirst();
   addMotorTopicClusterCards();
+  keepRv30SelectionGuideFirst();
   addRv25SelectionCta();
   addRv25TechnicalResources();
   addHypoidSelectionFaq();
