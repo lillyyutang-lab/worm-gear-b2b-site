@@ -414,6 +414,20 @@ function addMotorTopicClusterCards(){
   });
 }
 
+// Sort only after all legacy cards have been inserted, keeping equal dates stable.
+function sortKnowledgeCardsByDate(){
+  const grid=document.querySelector('.news-grid');
+  if(!grid) return;
+  const cards=Array.from(grid.children).filter((card)=>card.classList.contains('news-card'));
+  const dated=cards.map((card,index)=>{
+    const label=card.querySelector('small')?.textContent.trim().replace(/^Updated\s+/i,'')||'';
+    const time=Date.parse(label);
+    return {card,index,time:Number.isNaN(time)?-Infinity:time};
+  });
+  dated.sort((a,b)=>b.time-a.time||a.index-b.index);
+  dated.forEach(({card})=>grid.appendChild(card));
+}
+
 // Match the established blog conversion entry on the RV25 dimensional guide.
 function addRv25SelectionCta(){
   if(!location.pathname.endsWith('/news-rv25-worm-gearbox-dimensions.html')) return;
@@ -497,6 +511,7 @@ if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',keepVfSizeGuideFirst,{once:true});
   document.addEventListener('DOMContentLoaded',addMotorTopicClusterCards,{once:true});
   document.addEventListener('DOMContentLoaded',keepRv30SelectionGuideFirst,{once:true});
+  document.addEventListener('DOMContentLoaded',sortKnowledgeCardsByDate,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25SelectionCta,{once:true});
   document.addEventListener('DOMContentLoaded',addRv25TechnicalResources,{once:true});
   document.addEventListener('DOMContentLoaded',addHypoidSelectionFaq,{once:true});
@@ -515,6 +530,7 @@ if(document.readyState==='loading'){
   keepVfSizeGuideFirst();
   addMotorTopicClusterCards();
   keepRv30SelectionGuideFirst();
+  sortKnowledgeCardsByDate();
   addRv25SelectionCta();
   addRv25TechnicalResources();
   addHypoidSelectionFaq();
